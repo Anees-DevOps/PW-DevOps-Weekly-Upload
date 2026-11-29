@@ -1,0 +1,43 @@
+# FLOW OF NETWORKING:
+# Internet (Request) >> Kube-proxy >> Services >> Pods >> Container (Request processing) >> Pods >> Services >> Kube-proxy >> Internet (Response)
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-clusterip
+spec:
+  selector:          #selector field tells Kubernetes which Pods the Service should route traffic to.
+    app: nginx
+  type: ClusterIP
+  ports:
+    - port: 80
+      targetPort: 80
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-nodeport
+spec:
+  selector:
+    app: nginx
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 80
+      nodePort: 30080  # Range: 30000-32767 
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-loadbalancer
+spec:
+  selector:          #selector field tells Kubernetes which Pods the Service should route traffic to.
+    app: nginx
+  type: LoadBalancer
+  ports:
+    - port: 80
+      targetPort: 80
