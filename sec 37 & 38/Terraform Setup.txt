@@ -1,0 +1,3 @@
+Direct link from Hashicorp - https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli
+
+Drive link - Follow instructions as per your OS - https://docs.google.com/document/d/1Wz1a6oL2-KtWHxTjfLvVw6PicAwAod0nrSjPiER7fQM/edit?tab=t.0#heading=h.6l7b0af19mku
